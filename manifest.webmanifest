@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Silver Watch",
+  "short_name": "Silver Watch",
+  "description": "Personal silver market monitor",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d14",
+  "theme_color": "#080d14",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
