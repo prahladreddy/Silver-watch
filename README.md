@@ -1,29 +1,49 @@
 # Silver Watch
 
-Minimal mobile-first dashboard for global silver spot (XAG/USD) and NSE Nippon India Silver ETF (SILVERBEES), with a live India Standard Time clock.
+Minimal mobile-first personal dashboard for global silver (XAG/USD) and Nippon India Silver ETF (SILVERBEES), with an India Standard Time clock.
 
-## Current status
+## Deployment
 
-The frontend is committed and ready for GitHub Pages. Market data is **not connected yet**. The UI intentionally shows `--` until a secure backend returns verified provider data. Never place API keys in this repository or browser JavaScript.
+GitHub Pages is deployed through the GitHub Actions workflow at `.github/workflows/pages.yml`. Pushes to `main` trigger deployment. Expected site URL: https://prahladreddy.github.io/Silver-watch/
 
-## Enable GitHub Pages
+## Current data status
 
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, select **Deploy from a branch**.
-3. Select branch `main`, folder `/ (root)`, then Save.
-4. Wait for deployment. Expected URL: https://prahladreddy.github.io/Silver-watch/
+**Market prices are not connected.** The dashboard intentionally displays placeholders until a verified provider feed is configured. It does not generate sample prices or label delayed prices as live.
 
-## Connect data feeds
+## Data-feed requirements
 
-GitHub Pages is static hosting. It cannot safely hold provider secrets or run a private WebSocket/API proxy. Deploy a server-side proxy (for example, Cloudflare Workers), keep provider credentials in backend secrets, and set the `API_URL` constant in `index.html` to the proxy's HTTPS endpoint.
+GitHub Pages is static hosting. It cannot safely store provider credentials or act as a private API proxy. A production connection needs a server-side endpoint and a data provider whose terms explicitly permit the intended personal display.
 
-The endpoint should return JSON in this shape:
+- Do not commit API keys or credentials to this repository.
+- Do not scrape NSE pages or bypass exchange protections.
+- Do not republish Yahoo Finance data; Yahoo's terms prohibit redistribution.
+- Clearly identify provider timestamps and whether each quote is live or delayed.
+
+The frontend expects an HTTPS endpoint configured in `API_URL` in `index.html`, returning:
 
 ```json
 {
-  "globalSpot": {"price": 0, "changePercent": 0, "timestamp": "2026-12-27T12:00:00Z", "status": "LIVE"},
-  "silverbees": {"price": 0, "changePercent": 0, "timestamp": "2026-12-27T12:00:00Z", "status": "LIVE"}
+  "globalSpot": {
+    "price": 0,
+    "change": 0,
+    "changePercent": 0,
+    "timestamp": "ISO-8601",
+    "status": "LIVE"
+  },
+  "silverbees": {
+    "price": 0,
+    "change": 0,
+    "changePercent": 0,
+    "timestamp": "ISO-8601",
+    "status": "DELAYED"
+  }
 }
 ```
 
-The UI formats source timestamps in IST and preserves the provider's `LIVE` or `DELAYED` status. Confirm data access, exchange permissions, latency, and personal-display/redistribution terms with each provider. Do not relabel delayed prices as live.
+A missing or invalid feed leaves the price as unavailable. The page refreshes a configured endpoint every 30 seconds and formats source timestamps in IST.
+
+## Install
+
+Open the site in Chrome on Android and use **Install app** / **Add to Home screen**. The app shell is cached for offline loading; market prices still require a working data connection.
+
+Personal monitoring only. Not investment advice.
